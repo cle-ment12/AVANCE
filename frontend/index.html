@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ESII App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Splash Screen -->
+        <div id="splash-screen" class="screen active">
+            <div class="splash-content">
+                <img src="/placeholder.svg?height=100&width=100" alt="ESII Logo" class="esii-logo">
+                <h1>ESII</h1>
+            </div>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <div class="header">
+                <img src="/placeholder.svg?height=50&width=50" alt="ESII Logo" class="esii-logo-small">
+                <h1>ESII</h1>
+            </div>
+            <div class="content">
+                <h2>Iniciar Sesión</h2>
+                <input type="email" id="login-email" placeholder="Correo electrónico">
+                <input type="password" id="login-password" placeholder="Contraseña">
+                <button id="login-btn" class="primary-btn">Iniciar Sesión</button>
+                <p>¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+                <div id="login-message" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div id="register-screen" class="screen">
+            <div class="header">
+                <img src="/placeholder.svg?height=50&width=50" alt="ESII Logo" class="esii-logo-small">
+                <h1>ESII</h1>
+            </div>
+            <div class="content">
+                <h2>Registro de usuario</h2>
+                <input type="text" id="register-username" placeholder="Nombre de usuario">
+                <input type="email" id="register-email" placeholder="Correo electrónico">
+                <input type="password" id="register-password" placeholder="Contraseña">
+                <input type="password" id="register-confirm-password" placeholder="Confirmar contraseña">
+                <button id="register-btn" class="primary-btn">Registrar</button>
+                <p>¿Ya tienes cuenta? <a href="#" id="show-login">Iniciar Sesión</a></p>
+                <div id="register-message" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Registration Success Screen -->
+        <div id="register-success-screen" class="screen">
+            <div class="header">
+                <img src="/placeholder.svg?height=50&width=50" alt="ESII Logo" class="esii-logo-small">
+                <h1>ESII</h1>
+            </div>
+            <div class="content success-message-box">
+                <p>Se ha realizado el registro correctamente</p>
+                <button id="go-to-login-btn" class="primary-btn">Ir al inicio de sesión</button>
+            </div>
+        </div>
+
+        <!-- Main App Screen (Tasks/Horarios/Reminders) -->
+        <div id="main-app-screen" class="screen">
+            <div class="header main-header">
+                <span class="time">9:41</span>
+                <button id="logout-btn" class="logout-btn">Cerrar Sesión</button>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-target="tasks-view">TAREAS</button>
+                <button class="tab-btn" data-target="horarios-view">HORARIOS</button>
+                <button class="tab-btn" data-target="recordatorios-view">RECORDATORIOS</button>
+            </div>
+
+            <div id="tasks-view" class="tab-content active">
+                <ul id="task-list" class="list">
+                    <!-- Tasks will be loaded here -->
+                </ul>
+                <button id="add-task-fab" class="fab">+</button>
+            </div>
+
+            <div id="horarios-view" class="tab-content">
+                <ul id="horarios-list" class="list">
+                    <li><div class="list-item"><span>Materia: Matemáticas</span><span>Fecha: 2025-08-10</span></div></li>
+                    <li><div class="list-item"><span>Materia: Historia</span><span>Fecha: 2025-08-12</span></div></li>
+                    <li><div class="list-item"><span>Materia: Ciencias</span><span>Fecha: 2025-08-15</span></div></li>
+                </ul>
+                <button id="add-horario-fab" class="fab">+</button>
+            </div>
+
+            <div id="recordatorios-view" class="tab-content">
+                <ul id="recordatorios-list" class="list">
+                    <li><div class="list-item"><span>Recordatorio: Llamar a Juan</span><span>Fecha: 2025-08-05</span></div></li>
+                    <li><div class="list-item"><span>Recordatorio: Cita con el médico</span><span>Fecha: 2025-08-07</span></div></li>
+                </ul>
+                <button id="add-recordatorio-fab" class="fab">+</button>
+            </div>
+        </div>
+
+        <!-- Add Task Screen -->
+        <div id="add-task-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" data-target="main-app-screen">←</button>
+                <h2>Agregar nueva tarea</h2>
+            </div>
+            <div class="content">
+                <input type="text" id="add-task-title" placeholder="Nombre de la tarea">
+                <input type="text" id="add-task-materia" placeholder="Materia">
+                <input type="date" id="add-task-fecha">
+                <select id="add-task-prioridad">
+                    <option value="Alta">Alta</option>
+                    <option value="Media" selected>Media</option>
+                    <option value="Baja">Baja</option>
+                </select>
+                <textarea id="add-task-description" placeholder="Descripción (opcional)"></textarea>
+                <button id="save-new-task-btn" class="primary-btn">Guardar</button>
+                <div id="add-task-message" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Edit Task Screen -->
+        <div id="edit-task-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" data-target="main-app-screen">←</button>
+                <h2>Editar tarea</h2>
+            </div>
+            <div class="content">
+                <input type="hidden" id="edit-task-id">
+                <input type="text" id="edit-task-title" placeholder="Nombre de la tarea">
+                <input type="text" id="edit-task-materia" placeholder="Materia">
+                <input type="date" id="edit-task-fecha">
+                <select id="edit-task-prioridad">
+                    <option value="Alta">Alta</option>
+                    <option value="Media">Media</option>
+                    <option value="Baja">Baja</option>
+                </select>
+                <textarea id="edit-task-description" placeholder="Descripción (opcional)"></textarea>
+                <button id="save-edit-task-btn" class="primary-btn">Guardar cambios</button>
+                <div id="edit-task-message" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Add Horario Screen -->
+        <div id="add-horario-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" data-target="main-app-screen">←</button>
+                <h2>Agregar Nuevo Horario</h2>
+            </div>
+            <div class="content">
+                <input type="text" id="add-horario-materia" placeholder="Materia">
+                <input type="date" id="add-horario-fecha">
+                <button id="save-new-horario-btn" class="primary-btn">Guardar</button>
+                <div id="add-horario-message" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Edit Horario Screen -->
+        <div id="edit-horario-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" data-target="main-app-screen">←</button>
+                <h2>Editar Horario</h2>
+            </div>
+            <div class="content">
+                <input type="hidden" id="edit-horario-id">
+                <input type="text" id="edit-horario-materia" placeholder="Materia">
+                <input type="date" id="edit-horario-fecha">
+                <button id="save-edit-horario-btn" class="primary-btn">Guardar cambios</button>
+                <div id="edit-horario-message" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Delete Task Confirmation Screen -->
+        <div id="delete-task-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" data-target="main-app-screen">←</button>
+                <h2>Eliminar tarea</h2>
+            </div>
+            <div class="content">
+                <p>¿Estás seguro de que quieres eliminar esta tarea?</p>
+                <p><strong>Tarea:</strong> <span id="delete-task-title-display"></span></p>
+                <p><strong>Materia:</strong> <span id="delete-task-materia-display"></span></p>
+                <p><strong>Fecha:</strong> <span id="delete-task-fecha-display"></span></p>
+                <p><strong>Prioridad:</strong> <span id="delete-task-prioridad-display"></span></p>
+                <input type="hidden" id="delete-task-id-confirm">
+                <button id="confirm-delete-task-btn" class="danger-btn">Eliminar tarea</button>
+                <div id="delete-task-message" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Delete Horario Confirmation Screen -->
+        <div id="delete-horario-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" data-target="main-app-screen">←</button>
+                <h2>Eliminar Horario</h2>
+            </div>
+            <div class="content">
+                <p>¿Estás seguro de que quieres eliminar este horario?</p>
+                <p><strong>Materia:</strong> <span id="delete-horario-materia-display"></span></p>
+                <p><strong>Fecha:</strong> <span id="delete-horario-fecha-display"></span></p>
+                <input type="hidden" id="delete-horario-id-confirm">
+                <button id="confirm-delete-horario-btn" class="danger-btn">Eliminar Horario</button>
+                <div id="delete-horario-message" class="message hidden"></div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+

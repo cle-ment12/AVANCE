@@ -1,0 +1,381 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevent scroll on main body */
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px; /* Typical phone width */
+    height: 100vh; /* Full height for mobile view */
+    max-height: 800px; /* Max height for desktop preview */
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden; /* Hide overflow from screens */
+    position: relative;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(100%); /* Hidden by default */
+    z-index: 1;
+}
+
+.screen.active {
+    transform: translateX(0); /* Show active screen */
+    z-index: 2;
+}
+
+/* Splash Screen */
+#splash-screen {
+    background-color: #007bff; /* Blue background */
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2em;
+    flex-direction: column;
+}
+.splash-content {
+    text-align: center;
+}
+.esii-logo {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+}
+.esii-logo-small {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+}
+
+/* Header */
+.header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 10; /* Ensure header is above content */
+}
+.header h1, .header h2 {
+    margin: 0;
+    font-size: 1.2em;
+    flex-grow: 1;
+    text-align: center;
+}
+.header .back-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    position: absolute;
+    left: 15px;
+    cursor: pointer;
+}
+.header .logout-btn {
+    background: none;
+    border: 1px solid white;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+}
+.main-header {
+    justify-content: space-between;
+    padding: 10px 15px;
+}
+.main-header .time {
+    font-size: 0.9em;
+}
+
+/* Content Area */
+.content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto; /* Scrollable content */
+    background-color: #f8f9fa;
+}
+.content h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+.content input[type="text"],
+.content input[type="email"],
+.content input[type="password"],
+.content input[type="date"],
+.content select,
+.content textarea {
+    width: calc(100% - 20px);
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+.content textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+.content button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.primary-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+}
+.primary-btn:hover {
+    background-color: #0056b3;
+}
+.danger-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+}
+.danger-btn:hover {
+    background-color: #c82333;
+}
+.content p {
+    text-align: center;
+    margin-top: 15px;
+    color: #6c757d;
+}
+.content a {
+    color: #007bff;
+    text-decoration: none;
+}
+.content a:hover {
+    text-decoration: underline;
+}
+
+/* Messages */
+.message {
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+.hidden {
+    display: none !important;
+}
+
+/* Registration Success Screen Specific */
+.success-message-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+}
+.success-message-box p {
+    font-size: 1.2em;
+    color: #28a745;
+    margin-bottom: 30px;
+}
+
+/* Tabs Navigation */
+.tabs {
+    display: flex;
+    width: 100%;
+    background-color: #e9ecef;
+    border-bottom: 1px solid #dee2e6;
+}
+.tab-btn {
+    flex: 1;
+    padding: 15px 0;
+    border: none;
+    background-color: transparent;
+    font-size: 1em;
+    font-weight: bold;
+    color: #6c757d;
+    cursor: pointer;
+    transition: color 0.3s, border-bottom 0.3s;
+    text-transform: uppercase;
+}
+.tab-btn.active {
+    color: #007bff;
+    border-bottom: 3px solid #007bff;
+}
+
+/* Tab Content */
+.tab-content {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    display: none; /* Hidden by default */
+}
+.tab-content.active {
+    display: block; /* Show active tab content */
+}
+
+/* List Items (Tasks, Horarios, Recordatorios) */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.list-item {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    position: relative; /* For absolute positioning of buttons */
+}
+.list-item.completed {
+    background-color: #e6ffe6;
+    text-decoration: line-through;
+    color: #666;
+}
+.list-item span {
+    display: block;
+    margin-bottom: 5px;
+}
+.list-item strong {
+    font-size: 1.1em;
+    color: #333;
+}
+.list-item p {
+    font-size: 0.9em;
+    color: #555;
+    margin: 0;
+}
+.list-item .task-actions {
+    display: flex;
+    gap: 5px;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.list-item .task-actions button {
+    width: auto;
+    padding: 8px 12px;
+    font-size: 0.8em;
+    border-radius: 5px;
+}
+.list-item .task-actions .toggle-btn {
+    background-color: #28a745;
+}
+.list-item .task-actions .toggle-btn:hover {
+    background-color: #218838;
+}
+.list-item .task-actions .edit-btn {
+    background-color: #ffc107;
+    color: #333;
+}
+.list-item .task-actions .edit-btn:hover {
+    background-color: #e0a800;
+}
+.list-item .task-actions .delete-btn {
+    background-color: #dc3545;
+}
+.list-item .task-actions .delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* Floating Action Button (FAB) */
+.fab {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    font-size: 2.5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: none;
+    z-index: 5; /* Above list items */
+}
+.fab:hover {
+    background-color: #0056b3;
+}
+
+/* Specific styles for delete confirmation screen */
+#delete-task-screen .content p,
+#delete-horario-screen .content p {
+    text-align: left;
+    margin-bottom: 10px;
+    color: #333;
+}
+#delete-task-screen .content strong,
+#delete-horario-screen .content strong {
+    color: #000;
+}
+#delete-task-screen .content span,
+#delete-horario-screen .content span {
+    font-weight: normal;
+    color: #555;
+}
+#delete-task-screen .content button,
+#delete-horario-screen .content button {
+    margin-top: 20px;
+}
+
+/* Media Queries for smaller screens (e.g., actual mobile devices) */
+@media (max-width: 480px) {
+    .app-container {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    body {
+        align-items: flex-start; /* Align to top on small screens */
+    }
+}
+
