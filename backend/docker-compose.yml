@@ -2,19 +2,18 @@ version: '3.8'
 
 services:
   app:
-    build: .
+    build: . # El contexto de construcción es la carpeta 'backend'
     ports:
       - "0.0.0.0:3000:3000"
     environment:
-      - MONGODB_URI=mongodb://mongo:27017/esii_app # Nombre de la DB actualizado
+      - MONGODB_URI=mongodb://mongo:27017/esii_app
       - JWT_SECRET=tu_clave_secreta_super_segura
     depends_on:
       - mongo
     volumes:
-      - ./server.js:/app/server.js
-      - ./package.json:/app/package.json
-      # - ./node_modules:/app/node_modules # ¡Esta línea debe estar comentada o eliminada!
-      - ./.env:/app/.env
+      - .:/app # Monta el directorio actual (backend/) en /app dentro del contenedor
+      # Asegúrate de que esta línea sea '- .:/app' si docker-compose.yml está en la carpeta backend/
+      # Y que no haya ninguna línea como '- ./node_modules:/app/node_modules'
 
   mongo:
     image: mongo:latest
@@ -25,4 +24,9 @@ services:
 
 volumes:
   mongo_data:
+
+
+
+
+
 
